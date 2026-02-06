@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>求職者登録フォーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 id="formTitle">応募・会員登録</h1>
+    </header>
+
+    <!-- プログレスバー -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="step-indicator">
+        <span id="currentStep">1</span> / <span id="totalSteps">4</span>
+      </div>
+    </div>
+
+    <form id="registrationForm">
+      <!-- ===== 応募・会員登録セクション（STEP1-4） ===== -->
+
+      <!-- Step 1: プロフィール -->
+      <div class="step" data-step="1" data-section="registration">
+        <h2>STEP1 プロフィール</h2>
+
+        <div class="form-group">
+          <label>氏名 <span class="required">必須</span></label>
+          <div class="name-fields">
+            <input type="text" name="lastName" placeholder="姓" required>
+            <input type="text" name="firstName" placeholder="名" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ふりがな <span class="optional">任意</span></label>
+          <div class="name-fields">
+            <input type="text" name="lastNameKana" placeholder="せい">
+            <input type="text" name="firstNameKana" placeholder="めい">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>生年月日 <span class="required">必須</span></label>
+          <div class="date-fields">
+            <select name="birthYear" required>
+              <option value="">年</option>
+            </select>
+            <select name="birthMonth" required>
+              <option value="">月</option>
+            </select>
+            <select name="birthDay" required>
+              <option value="">日</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>性別 <span class="optional">任意</span></label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="gender" value="male"> 男性</label>
+            <label class="radio-label"><input type="radio" name="gender" value="female"> 女性</label>
+            <label class="radio-label"><input type="radio" name="gender" value="other"> 回答しない</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>電話番号 <span class="required">必須</span></label>
+          <input type="tel" name="phone" placeholder="09012345678" required>
+        </div>
+
+        <div class="form-group">
+          <label>配偶者有無 <span class="optional">任意</span></label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="spouse" value="yes"> あり</label>
+            <label class="radio-label"><input type="radio" name="spouse" value="no"> なし</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>扶養家族有無 <span class="optional">任意</span></label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="dependents" value="yes"> あり</label>
+            <label class="radio-label"><input type="radio" name="dependents" value="no"> なし</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: 基本情報 -->
+      <div class="step" data-step="2" data-section="registration">
+        <h2>STEP2 基本情報</h2>
+
+        <div class="form-group">
+          <label>郵便番号 <span class="optional">任意</span></label>
+          <input type="text" name="postalCode" placeholder="1234567" maxlength="7">
+        </div>
+
+        <div class="form-group">
+          <label>都道府県 <span class="required">必須</span></label>
+          <select name="prefecture" required>
+            <option value="">選択してください</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>市区町村 <span class="required">必須</span></label>
+          <input type="text" name="city" placeholder="渋谷区" required>
+        </div>
+
+        <div class="form-group">
+          <label>以降の住所 <span class="optional">任意</span></label>
+          <input type="text" name="address" placeholder="恵比寿1-2-3">
+        </div>
+      </div>
+
+      <!-- Step 3: スキル・経験 -->
+      <div class="step" data-step="3" data-section="registration">
+        <h2>STEP3 スキル・経験</h2>
+
+        <div class="form-group">
+          <label>免許 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="license" value="regular"> 普通自動車免許</label>
+            <label class="checkbox-label"><input type="checkbox" name="license" value="medium"> 中型自動車免許</label>
+            <label class="checkbox-label"><input type="checkbox" name="license" value="large"> 大型自動車免許</label>
+            <label class="checkbox-label"><input type="checkbox" name="license" value="special"> 大型特殊免許</label>
+            <label class="checkbox-label"><input type="checkbox" name="license" value="towing"> けん引免許</label>
+            <label class="checkbox-label"><input type="checkbox" name="license" value="forklift"> フォークリフト</label>
+            <label class="checkbox-label"><input type="checkbox" name="license" value="hazmat"> 危険物取扱者</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>運送・物流業の総経験年数 <span class="optional">任意</span></label>
+          <select name="logisticsExpYears">
+            <option value="">選択してください</option>
+            <option value="0">経験なし</option>
+            <option value="1">1年未満</option>
+            <option value="3">1〜3年</option>
+            <option value="5">3〜5年</option>
+            <option value="10">5〜10年</option>
+            <option value="20">10年以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>運送・物流業経験職種 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="expJob" value="delivery"> 宅配・配送</label>
+            <label class="checkbox-label"><input type="checkbox" name="expJob" value="longDistance"> 長距離運送</label>
+            <label class="checkbox-label"><input type="checkbox" name="expJob" value="moving"> 引越し</label>
+            <label class="checkbox-label"><input type="checkbox" name="expJob" value="warehouse"> 倉庫作業</label>
+            <label class="checkbox-label"><input type="checkbox" name="expJob" value="dispatch"> 配車・運行管理</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>荷物の種類 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="cargoType" value="food"> 食品</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoType" value="general"> 雑貨・日用品</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoType" value="construction"> 建材</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoType" value="furniture"> 家具・家電</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoType" value="chemical"> 危険物</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>経験年数 <span class="optional">任意</span></label>
+          <select name="expYears">
+            <option value="">選択してください</option>
+            <option value="1">1年未満</option>
+            <option value="3">1〜3年</option>
+            <option value="5">3〜5年</option>
+            <option value="10">5〜10年</option>
+            <option value="20">10年以上</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 4: 面接可能曜日・時間帯 -->
+      <div class="step" data-step="4" data-section="registration">
+        <h2>STEP4 面接可能曜日・時間帯</h2>
+
+        <div class="form-group">
+          <label>面接可能曜日 <span class="optional">任意</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="mon"> 月</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="tue"> 火</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="wed"> 水</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="thu"> 木</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="fri"> 金</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="sat"> 土</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableDays" value="sun"> 日</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>面接可能時間帯 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="availableTime" value="morning"> 午前（9:00-12:00）</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableTime" value="afternoon"> 午後（12:00-17:00）</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableTime" value="evening"> 夕方（17:00-19:00）</label>
+            <label class="checkbox-label"><input type="checkbox" name="availableTime" value="night"> 夜（19:00以降）</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>その他特記事項 <span class="optional">任意</span></label>
+          <textarea name="note" rows="4" placeholder="連絡がつきやすい時間帯など"></textarea>
+        </div>
+      </div>
+
+      <!-- Step 4.1: 確認画面 -->
+      <div class="step confirm-screen" data-step="4.1" data-section="registration">
+        <h2>入力内容の確認</h2>
+        <p class="confirm-description">以下の内容で応募します。内容をご確認ください。</p>
+
+        <div class="confirm-section">
+          <h3>STEP1 プロフィール</h3>
+          <dl class="confirm-list">
+            <div class="confirm-item">
+              <dt>氏名</dt>
+              <dd id="confirm-name">山田 太郎</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>ふりがな</dt>
+              <dd id="confirm-nameKana">やまだ たろう</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>生年月日</dt>
+              <dd id="confirm-birth">1990年5月15日</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>性別</dt>
+              <dd id="confirm-gender">男性</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>電話番号</dt>
+              <dd id="confirm-phone">090-1234-5678</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>配偶者</dt>
+              <dd id="confirm-spouse">あり</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>扶養家族</dt>
+              <dd id="confirm-dependents">なし</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="confirm-section">
+          <h3>STEP2 基本情報</h3>
+          <dl class="confirm-list">
+            <div class="confirm-item">
+              <dt>郵便番号</dt>
+              <dd id="confirm-postal">150-0001</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>住所</dt>
+              <dd id="confirm-address">東京都渋谷区神宮前1-2-3</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="confirm-section">
+          <h3>STEP3 スキル・経験</h3>
+          <dl class="confirm-list">
+            <div class="confirm-item">
+              <dt>免許</dt>
+              <dd id="confirm-license">普通自動車免許、中型自動車免許</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>運送・物流業の総経験年数</dt>
+              <dd id="confirm-expYears">3〜5年</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>経験職種</dt>
+              <dd id="confirm-expJob">宅配・配送、ルート配送</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>荷物の種類</dt>
+              <dd id="confirm-cargo">食品、雑貨・日用品</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="confirm-section">
+          <h3>STEP4 面接可能曜日・時間帯</h3>
+          <dl class="confirm-list">
+            <div class="confirm-item">
+              <dt>面接可能曜日</dt>
+              <dd id="confirm-days">月、火、水、木、金</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>面接可能時間帯</dt>
+              <dd id="confirm-time">午前、午後</dd>
+            </div>
+            <div class="confirm-item">
+              <dt>その他特記事項</dt>
+              <dd id="confirm-note">平日の午前中が連絡がつきやすいです。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Step 4.5: 応募完了画面 -->
+      <div class="step complete-screen" data-step="4.5" data-section="complete">
+        <div class="complete-content">
+          <div class="complete-icon">&#10003;</div>
+          <h2>応募が完了しました！</h2>
+          <p class="complete-message">
+            ご登録いただきありがとうございます。<br>
+            担当者より順次ご連絡いたします。
+          </p>
+          <div class="complete-cta">
+            <button type="button" class="btn btn-secondary" id="finishBtn">マイページへ</button>
+            <button type="button" class="btn btn-primary" id="continueBtn">このままプロフィール入力に進む</button>
+          </div>
+          <p class="complete-sub-hint">入力すると選考突破率がUP</p>
+          <p class="complete-hint">さらにプロフィールを充実させると、企業からのスカウトが届きやすくなります</p>
+        </div>
+      </div>
+
+      <!-- ===== プロフィール入力セクション（STEP5以降） ===== -->
+
+      <!-- Step 5: 希望条件 -->
+      <div class="step" data-step="5" data-section="profile">
+        <h2>STEP5 希望条件</h2>
+
+        <div class="form-group">
+          <label>求職意欲 <span class="optional">任意</span></label>
+          <select name="jobIntent">
+            <option value="">選択してください</option>
+            <option value="immediate">すぐにでも</option>
+            <option value="3months">3ヶ月以内</option>
+            <option value="6months">半年以内</option>
+            <option value="info">情報収集中</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>希望職種 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="desiredJob" value="longDistance"> 長距離ドライバー</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredJob" value="route"> ルート配送</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredJob" value="food"> 食品配送</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredJob" value="warehouse"> 倉庫作業</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredJob" value="dispatch"> 配車・運行管理</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>希望勤務地 <span class="optional">任意</span></label>
+          <select name="desiredLocation" multiple size="5">
+          </select>
+          <p class="hint">Ctrlキーを押しながらクリックで複数選択</p>
+        </div>
+
+        <div class="form-group">
+          <label>希望年収 <span class="optional">任意</span></label>
+          <select name="desiredAnnualIncome">
+            <option value="">選択してください</option>
+            <option value="300">300万円以上</option>
+            <option value="400">400万円以上</option>
+            <option value="500">500万円以上</option>
+            <option value="600">600万円以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>希望月収 <span class="optional">任意</span></label>
+          <select name="desiredMonthlyIncome">
+            <option value="">選択してください</option>
+            <option value="25">25万円以上</option>
+            <option value="30">30万円以上</option>
+            <option value="35">35万円以上</option>
+            <option value="40">40万円以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>希望勤務形態 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="desiredEmployment" value="fulltime"> 正社員</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredEmployment" value="contract"> 契約社員</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredEmployment" value="dispatch"> 派遣社員</label>
+            <label class="checkbox-label"><input type="checkbox" name="desiredEmployment" value="parttime"> パート・アルバイト</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6: 職務経歴 -->
+      <div class="step" data-step="6" data-section="profile">
+        <h2>STEP6 職務経歴</h2>
+
+        <div class="form-group">
+          <label>現在の職務状況 <span class="optional">任意</span></label>
+          <select name="jobStatus">
+            <option value="">選択してください</option>
+            <option value="employed">在職中</option>
+            <option value="unemployed">離職中</option>
+            <option value="none">就業経験なし</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>転職回数 <span class="optional">任意</span></label>
+          <select name="jobChangeCount">
+            <option value="">選択してください</option>
+            <option value="0">0回（初めての転職）</option>
+            <option value="1">1回</option>
+            <option value="2">2回</option>
+            <option value="3">3回</option>
+            <option value="4">4回</option>
+            <option value="5">5回以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>勤務先会社名 <span class="optional">任意</span></label>
+          <input type="text" name="companyName" placeholder="株式会社〇〇">
+        </div>
+
+        <div class="form-group">
+          <label>雇用形態 <span class="optional">任意</span></label>
+          <select name="employmentType">
+            <option value="">選択してください</option>
+            <option value="fulltime">正社員</option>
+            <option value="contract">契約社員</option>
+            <option value="dispatch">派遣社員</option>
+            <option value="parttime">パート・アルバイト</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>勤務期間 <span class="optional">任意</span></label>
+          <div class="period-fields">
+            <div class="period-group">
+              <select name="workStartYear">
+                <option value="">年</option>
+              </select>
+              <select name="workStartMonth">
+                <option value="">月</option>
+              </select>
+              <span>〜</span>
+            </div>
+            <div class="period-group">
+              <select name="workEndYear">
+                <option value="">年</option>
+              </select>
+              <select name="workEndMonth">
+                <option value="">月</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>業種 <span class="optional">任意</span></label>
+          <select name="industry">
+            <option value="">選択してください</option>
+            <option value="logistics">運送・物流</option>
+            <option value="manufacturing">製造</option>
+            <option value="construction">建設</option>
+            <option value="retail">小売・販売</option>
+            <option value="service">サービス</option>
+            <option value="it">IT・通信</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>職種 <span class="optional">任意</span></label>
+          <select name="occupation">
+            <option value="">選択してください</option>
+            <option value="driver">ドライバー</option>
+            <option value="warehouse">倉庫作業</option>
+            <option value="office">事務</option>
+            <option value="sales">営業</option>
+            <option value="management">管理職</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ドライバー経験 <span class="optional">任意</span></label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="driverExp" value="yes"> あり</label>
+            <label class="radio-label"><input type="radio" name="driverExp" value="no"> なし</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>運送・物流業の職種 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="logisticsJob" value="longDistance"> 長距離ドライバー</label>
+            <label class="checkbox-label"><input type="checkbox" name="logisticsJob" value="route"> ルート配送</label>
+            <label class="checkbox-label"><input type="checkbox" name="logisticsJob" value="food"> 食品配送</label>
+            <label class="checkbox-label"><input type="checkbox" name="logisticsJob" value="moving"> 引越し</label>
+            <label class="checkbox-label"><input type="checkbox" name="logisticsJob" value="warehouse"> 倉庫作業</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>車形状 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="vehicleType" value="light"> 軽自動車</label>
+            <label class="checkbox-label"><input type="checkbox" name="vehicleType" value="2t"> 2tトラック</label>
+            <label class="checkbox-label"><input type="checkbox" name="vehicleType" value="4t"> 4tトラック</label>
+            <label class="checkbox-label"><input type="checkbox" name="vehicleType" value="large"> 大型トラック</label>
+            <label class="checkbox-label"><input type="checkbox" name="vehicleType" value="trailer"> トレーラー</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>配送エリア <span class="optional">任意</span></label>
+          <select name="deliveryArea">
+            <option value="">選択してください</option>
+            <option value="local">地場（同一県内）</option>
+            <option value="middle">中距離（隣県〜数県）</option>
+            <option value="long">長距離（全国）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>荷物の種類 <span class="optional">任意</span></label>
+          <div class="checkbox-group column">
+            <label class="checkbox-label"><input type="checkbox" name="cargoTypeWork" value="food"> 食品</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoTypeWork" value="general"> 雑貨・日用品</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoTypeWork" value="construction"> 建材</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoTypeWork" value="furniture"> 家具・家電</label>
+            <label class="checkbox-label"><input type="checkbox" name="cargoTypeWork" value="chemical"> 危険物</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>年収 <span class="optional">任意</span></label>
+          <select name="annualIncome">
+            <option value="">選択してください</option>
+            <option value="200">200万円未満</option>
+            <option value="300">200〜300万円</option>
+            <option value="400">300〜400万円</option>
+            <option value="500">400〜500万円</option>
+            <option value="600">500〜600万円</option>
+            <option value="700">600万円以上</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>月収 <span class="optional">任意</span></label>
+          <select name="monthlyIncome">
+            <option value="">選択してください</option>
+            <option value="20">20万円未満</option>
+            <option value="25">20〜25万円</option>
+            <option value="30">25〜30万円</option>
+            <option value="35">30〜35万円</option>
+            <option value="40">35〜40万円</option>
+            <option value="50">40万円以上</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 7: スキル・経験その他 -->
+      <div class="step" data-step="7" data-section="profile">
+        <h2>STEP7 スキル・経験その他</h2>
+
+        <div class="form-group">
+          <label>免許取得年月日 <span class="optional">任意</span></label>
+          <div class="date-fields">
+            <select name="licenseYear">
+              <option value="">年</option>
+            </select>
+            <select name="licenseMonth">
+              <option value="">月</option>
+            </select>
+            <select name="licenseDay">
+              <option value="">日</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>その他の経験 <span class="optional">任意</span></label>
+          <textarea name="otherExp" rows="4" placeholder="その他の資格や経験があればご記入ください"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>自己PR <span class="optional">任意</span></label>
+          <textarea name="selfPR" rows="5" placeholder="あなたの強みや経験をアピールしてください"></textarea>
+        </div>
+      </div>
+
+      <!-- Step 8: 学歴 -->
+      <div class="step" data-step="8" data-section="profile">
+        <h2>STEP8 学歴</h2>
+
+        <div class="form-group">
+          <label>最終学歴 <span class="optional">任意</span></label>
+          <select name="education">
+            <option value="">選択してください</option>
+            <option value="junior">中学校</option>
+            <option value="high">高等学校</option>
+            <option value="vocational">専門学校</option>
+            <option value="junior_college">短期大学</option>
+            <option value="university">大学</option>
+            <option value="graduate">大学院</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>学校名 <span class="optional">任意</span></label>
+          <input type="text" name="schoolName" placeholder="〇〇高等学校">
+        </div>
+
+        <div class="form-group">
+          <label>学部学科名 <span class="optional">任意</span></label>
+          <input type="text" name="department" placeholder="普通科">
+        </div>
+
+        <div class="form-group">
+          <label>入学年月 <span class="optional">任意</span></label>
+          <div class="date-fields">
+            <select name="enrollYear">
+              <option value="">年</option>
+            </select>
+            <select name="enrollMonth">
+              <option value="">月</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>卒業年月 <span class="optional">任意</span></label>
+          <div class="date-fields">
+            <select name="graduateYear">
+              <option value="">年</option>
+            </select>
+            <select name="graduateMonth">
+              <option value="">月</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>卒業区分 <span class="optional">任意</span></label>
+          <select name="graduateStatus">
+            <option value="">選択してください</option>
+            <option value="graduated">卒業</option>
+            <option value="expected">卒業見込み</option>
+            <option value="dropout">中退</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 9: その他の設定 -->
+      <div class="step" data-step="9" data-section="profile">
+        <h2>その他の設定</h2>
+
+        <div class="form-group">
+          <label>スカウト受け取り設定 <span class="optional">任意</span></label>
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" name="scoutEnabled" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">スカウトを受け取る</span>
+            </label>
+          </div>
+          <p class="hint">ONにすると企業からスカウトメッセージが届きます</p>
+        </div>
+
+        <div class="form-group">
+          <label>非公開企業 <span class="optional">任意</span></label>
+          <textarea name="hiddenCompanies" rows="3" placeholder="プロフィールを公開したくない企業名を入力&#10;（1行に1社）"></textarea>
+          <p class="hint">現在の勤務先など、プロフィールを見られたくない企業がある場合に入力</p>
+        </div>
+      </div>
+
+      <!-- ナビゲーション -->
+      <div class="nav-buttons" id="navButtons">
+        <button type="button" class="btn btn-back" id="backBtn">戻る</button>
+        <button type="button" class="btn btn-next" id="nextBtn">次へ</button>
+        <button type="submit" class="btn btn-submit" id="submitBtn">保存する</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+/* ========================================
+   求職者登録フォーム - スタイルシート
+   ======================================== */
+
+/* リセット & 基本設定 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #1E40AF;
+  --primary-light: #3B82F6;
+  --primary-dark: #1E3A8A;
+  --accent: #10B981;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #1E293B;
+  --text-light: #64748B;
+  --border: #E2E8F0;
+  --error: #EF4444;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: 'LINE Seed JP', sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* コンテナ */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ヘッダー */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* プログレスバー */
+.progress-container {
+  margin-bottom: 32px;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  width: 11.1%;
+}
+
+.step-indicator {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+#currentStep {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* フォーム */
+form {
+  background-color: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+/* ステップ */
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* フォームグループ */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* バッジ */
+.required,
+.recommended,
+.optional {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.required {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+.recommended {
+  background-color: #DBEAFE;
+  color: var(--primary);
+}
+
+.optional {
+  background-color: #F1F5F9;
+  color: var(--text-light);
+}
+
+/* 入力フィールド */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* 名前フィールド（2列） */
+.name-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 日付フィールド */
+.date-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+}
+
+/* 期間フィールド */
+.period-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.period-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.period-group select {
+  flex: 1;
+}
+
+.period-group span {
+  color: var(--text-light);
+}
+
+/* ラジオボタン */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 400;
+}
+
+.radio-label:hover {
+  border-color: var(--primary-light);
+}
+
+.radio-label:has(input:checked) {
+  border-color: var(--primary);
+  background-color: #EFF6FF;
+}
+
+.radio-label input {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+
+/* チェックボックス */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.checkbox-group.column {
+  flex-direction: column;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 400;
+}
+
+.checkbox-label:hover {
+  border-color: var(--primary-light);
+}
+
+.checkbox-label:has(input:checked) {
+  border-color: var(--primary);
+  background-color: #EFF6FF;
+}
+
+.checkbox-label input {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+
+/* トグルスイッチ */
+.toggle-group {
+  margin-top: 8px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.toggle input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 52px;
+  height: 28px;
+  background-color: var(--border);
+  border-radius: 14px;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background-color: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle input:checked + .toggle-slider {
+  background-color: var(--primary);
+}
+
+.toggle input:checked + .toggle-slider::after {
+  transform: translateX(24px);
+}
+
+.toggle-label {
+  font-weight: 400;
+}
+
+/* ヒントテキスト */
+.hint {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 6px;
+}
+
+/* ナビゲーションボタン */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+}
+
+.btn-back {
+  background-color: var(--surface);
+  color: var(--text-light);
+  border: 2px solid var(--border);
+}
+
+.btn-back:hover {
+  background-color: var(--background);
+}
+
+.btn-back:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-next,
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+}
+
+.btn-next:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--accent), #059669);
+  color: white;
+  display: none;
+}
+
+.btn-submit:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--background);
+}
+
+/* モーダル */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background-color: var(--surface);
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-content h3 {
+  font-size: 20px;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.modal-content p {
+  color: var(--text-light);
+  margin-bottom: 24px;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-buttons .btn {
+  width: 100%;
+}
+
+/* レスポンシブ */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+
+  form {
+    padding: 20px 16px;
+  }
+
+  .name-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .date-fields {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .radio-group {
+    flex-direction: column;
+  }
+
+  .radio-label,
+  .checkbox-label {
+    width: 100%;
+  }
+
+  .nav-buttons {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* 複数選択 select */
+select[multiple] {
+  height: auto;
+  padding: 8px;
+}
+
+select[multiple] option {
+  padding: 8px 12px;
+}
+
+select[multiple] option:checked {
+  background: linear-gradient(0deg, var(--primary-light) 0%, var(--primary-light) 100%);
+  color: white;
+}
+
+/* ========================================
+   応募完了画面
+   ======================================== */
+.complete-screen {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.complete-content {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.complete-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent), #059669);
+  color: white;
+  font-size: 40px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.complete-screen h2 {
+  border: none;
+  padding-bottom: 0;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.complete-message {
+  color: var(--text-light);
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+
+.complete-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.complete-cta .btn {
+  width: 100%;
+  padding: 16px 24px;
+}
+
+.complete-cta .btn-primary {
+  background: linear-gradient(135deg, var(--accent), #059669);
+  line-height: 1.4;
+}
+
+.complete-cta .btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.complete-hint {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* プログレスバー非表示（完了画面時） */
+.progress-hidden {
+  display: none;
+}
+
+/* セクション切り替え時のヘッダー色 */
+.header.profile h1 {
+  color: var(--accent);
+}
+
+/* 小さいヒントテキスト（選考突破率UP） */
+.complete-sub-hint {
+  font-size: 11px;
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* ========================================
+   確認画面
+   ======================================== */
+.confirm-screen {
+  padding-bottom: 0;
+}
+
+.confirm-description {
+  color: var(--text-light);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.confirm-section {
+  background-color: var(--background);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.confirm-section h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.confirm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-item {
+  display: flex;
+  font-size: 14px;
+}
+
+.confirm-item dt {
+  width: 140px;
+  flex-shrink: 0;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.confirm-item dd {
+  flex: 1;
+  color: var(--text);
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .confirm-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .confirm-item dt {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .confirm-item dd {
+    font-size: 14px;
+  }
+}
